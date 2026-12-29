@@ -1,27 +1,50 @@
 # JARVIS-OS
 
-JARVIS-OS 是一个从零创作的个人 AI 操作层，灵感来自电影里“贾维斯”式的智能助手。它不是一个只负责回答问题的聊天机器人，而是一个运行在个人电脑上的本地智能中枢：可以对话、记忆、感知、主动提醒、调用工具、检查自身状态，并通过语音与用户持续交互。
+**运行在个人电脑上的 AI 助手，支持长期记忆、语音对话、主动提醒和工具调用。**
 
-项目的长期目标，是把“AI 助手”从一个输入框升级成一个始终在线的个人操作系统层。它需要理解你当前在做什么，记住长期偏好和项目状态，判断什么时候应该保持安静，什么时候应该主动提醒，什么时候可以自己准备上下文，什么时候必须向你确认后再行动。
+`TypeScript` · `Node.js` · `WebSocket` · `Vitest` · [MIT](LICENSE)
 
-核心循环：
+[快速开始](#快速开始) · [密钥配置](#密钥配置) · [总体架构](#总体架构) · [核心接口](#核心接口) · [常用检查](#常用检查)
 
-```text
-感知 -> 理解 -> 回忆 -> 预测 -> 决策 -> 执行 -> 验证 -> 记忆 -> 改进
+## 从一次对话看系统
+
+假设你对助手说：“记住这个项目用 pnpm，明天提醒我跑测试。” 这句话里有两类信息。项目偏好需要在后续对话中召回，提醒则需要在指定时间触发。可以沿着下面三个模块阅读实现。
+
+| 关注点 | 源码入口 |
+| --- | --- |
+| 哪些上下文值得保留，下次如何找回？ | [会话](src/conversation) · [记忆](src/memory) |
+| 什么时候主动提示用户？ | [提醒](src/reminders) · [主动决策](src/initiative) |
+| 如何判断工具调用是否需要确认？ | [执行环境](src/tool-runtime) · [安全策略](src/safety) |
+
+> 网关默认监听本机。配置外部模型或语音服务后，相关请求可能离开本机。请先检查服务配置，再使用私人数据。
+
+## 快速开始
+
+准备好 Git、Node.js 和 pnpm。在新目录中执行以下命令，已有仓库可直接从安装依赖开始。
+
+```powershell
+git clone https://github.com/lowpoint01/JARVIS-OS.git
+cd JARVIS-OS
+pnpm install
+pnpm dev:gateway
 ```
 
-## 项目定位
+打开 [本地控制台](http://127.0.0.1:31888/)，在另一终端访问 [就绪检查](http://127.0.0.1:31888/readyz)。如果网关可访问但对话没有响应，请检查[密钥配置](#密钥配置)和模型状态。
 
-JARVIS-OS 的核心不是“问一句答一句”，而是构建一个主动型、记忆驱动、工具可执行、可自检的个人 AI 操作层。
+以下是按需使用的独立命令，服务与语音脚本依赖 PowerShell。
 
-它重点解决四件事：
-
-- 让 AI 长期运行在本机，而不是每次重新开始一段孤立对话。
-- 让 AI 能主动理解上下文、主动保存记忆、主动召回相关信息。
-- 让 AI 可以通过受控工具真实地操作文件、系统、提醒、通知和本地服务。
-- 让 AI 具备系统层面的自我感知、自我诊断、自我修复建议和运行质量检查。
-
-当前版本更接近一个“本地个人智能中枢原型”，已经具备网关、控制台、对话、记忆、向量检索、主动循环、自检、工具调用和语音链路。它不声称拥有真实意识；这里的“自我层”指的是系统级自我建模、自我检查、自我维护和持续改进机制。
+```powershell
+pnpm service:start
+pnpm service:status
+pnpm service:stop
+pnpm voice:start
+pnpm voice:status
+pnpm voice:stop
+pnpm check:runtime
+pnpm check:backend
+pnpm check:full
+pnpm check:enterprise
+```
 
 ## 总体架构
 
@@ -313,40 +336,6 @@ blueprints/         阶段实施蓝图
 
 - `docs/OVERALL_EXECUTION_PLAN.md`：完整产品方案、系统架构、模块拆分、阶段规划和验收标准。
 - `blueprints/PHASE-1-STARTUP.md`：第一阶段启动方案，用于搭建最小可用基础系统。
-
-## 快速开始
-
-```powershell
-pnpm install
-pnpm dev:gateway
-```
-
-常用服务命令：
-
-```powershell
-pnpm service:start
-pnpm service:status
-pnpm service:stop
-pnpm voice:start
-pnpm voice:status
-pnpm voice:stop
-pnpm check:runtime
-pnpm check:backend
-pnpm check:full
-pnpm check:enterprise
-```
-
-默认本地地址：
-
-```text
-http://127.0.0.1:31888
-```
-
-本地控制台：
-
-```text
-http://127.0.0.1:31888/
-```
 
 ## 常用检查
 
