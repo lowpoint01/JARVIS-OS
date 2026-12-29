@@ -1,8 +1,16 @@
 <h1 align="center"><img src="docs/readme/cover.svg" width="100%" alt="JARVIS-OS"/></h1>
 
+<p align="center"><b>简体中文</b>　 /　 <a href="README_EN.md">English</a></p>
+
 <p align="center"><strong>在自己的电脑上，用语音或文字与助手对话，让它记住项目偏好、安排提醒，并在执行工具前检查权限。</strong></p>
 
 <p align="center"><a href="#快速开始">快速开始</a>　·　<a href="#界面预览">控制台</a>　·　<a href="#总体架构">系统架构</a>　·　<a href="#核心接口">接口</a>　·　<a href="#密钥配置">配置</a>　·　<a href="LICENSE">MIT</a></p>
+
+## 界面预览
+
+![JARVIS-OS · 模拟对话与提醒](docs/readme/demo.gif)
+
+*模拟对话：记住 pnpm 偏好、预约提醒、执行前确认。使用控制台前端和示例文本，未调用模型或创建真实任务。* [查看静态图](docs/readme/preview.png)
 
 | 试着说 | 背后的模块 |
 | --- | --- |
@@ -24,12 +32,6 @@ pnpm dev:gateway
 ```
 
 打开 [本地控制台](http://127.0.0.1:31888/)，在另一终端访问 [就绪检查](http://127.0.0.1:31888/readyz)。如果网关可访问但对话没有响应，请检查[密钥配置](#密钥配置)和模型状态。
-
-## 界面预览
-
-[![JARVIS-OS 控制台，包含示例对话与语音控件](docs/readme/preview.png)](ui/cockpit)
-
-*控制台静态预览。对话为手工编写的示例，未连接模型或实际创建提醒。*
 
 <details>
 <summary>服务管理、语音与检查命令</summary>
