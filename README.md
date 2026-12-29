@@ -1,20 +1,14 @@
-# JARVIS-OS
+<h1 align="center"><img src="docs/readme/cover.svg" width="100%" alt="JARVIS-OS"/></h1>
 
-**运行在个人电脑上的 AI 助手，支持长期记忆、语音对话、主动提醒和工具调用。**
+<p align="center"><strong>在自己的电脑上，用语音或文字与助手对话，让它记住项目偏好、安排提醒，并在执行工具前检查权限。</strong></p>
 
-`TypeScript` · `Node.js` · `WebSocket` · `Vitest` · [MIT](LICENSE)
+<p align="center"><a href="#快速开始">快速开始</a>　·　<a href="#界面预览">控制台</a>　·　<a href="#总体架构">系统架构</a>　·　<a href="#核心接口">接口</a>　·　<a href="#密钥配置">配置</a>　·　<a href="LICENSE">MIT</a></p>
 
-[快速开始](#快速开始) · [密钥配置](#密钥配置) · [总体架构](#总体架构) · [核心接口](#核心接口) · [常用检查](#常用检查)
-
-## 从一次对话看系统
-
-假设你对助手说：“记住这个项目用 pnpm，明天提醒我跑测试。” 这句话里有两类信息。项目偏好需要在后续对话中召回，提醒则需要在指定时间触发。可以沿着下面三个模块阅读实现。
-
-| 关注点 | 源码入口 |
+| 试着说 | 背后的模块 |
 | --- | --- |
-| 哪些上下文值得保留，下次如何找回？ | [会话](src/conversation) · [记忆](src/memory) |
-| 什么时候主动提示用户？ | [提醒](src/reminders) · [主动决策](src/initiative) |
-| 如何判断工具调用是否需要确认？ | [执行环境](src/tool-runtime) · [安全策略](src/safety) |
+| “记住这个项目用 pnpm。” | [会话](src/conversation) 提取上下文，[记忆](src/memory) 负责保存与召回。 |
+| “明天下午三点提醒我跑测试。” | [提醒](src/reminders) 管理触发时间，[主动决策](src/initiative) 处理提示。 |
+| “帮我检查项目状态。” | [工具执行](src/tool-runtime) 和 [安全策略](src/safety) 决定可执行范围与审批要求。 |
 
 > 网关默认监听本机。配置外部模型或语音服务后，相关请求可能离开本机。请先检查服务配置，再使用私人数据。
 
@@ -31,6 +25,15 @@ pnpm dev:gateway
 
 打开 [本地控制台](http://127.0.0.1:31888/)，在另一终端访问 [就绪检查](http://127.0.0.1:31888/readyz)。如果网关可访问但对话没有响应，请检查[密钥配置](#密钥配置)和模型状态。
 
+## 界面预览
+
+[![JARVIS-OS 控制台，包含示例对话与语音控件](docs/readme/preview.png)](ui/cockpit)
+
+*控制台静态预览。对话为手工编写的示例，未连接模型或实际创建提醒。*
+
+<details>
+<summary>服务管理、语音与检查命令</summary>
+
 以下是按需使用的独立命令，服务与语音脚本依赖 PowerShell。
 
 ```powershell
@@ -45,6 +48,8 @@ pnpm check:backend
 pnpm check:full
 pnpm check:enterprise
 ```
+
+</details>
 
 ## 总体架构
 
